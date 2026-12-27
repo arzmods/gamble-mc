@@ -19,7 +19,7 @@ jobs:
           distribution: 'temurin'
 
       - name: Generate Gradle wrapper
-        run: gradle wrapper --gradle-version 9.6.0
+        run: gradle wrapper --gradle-version 9.9.2
 
       - name: Build
         run: ./gradlew build --no-daemon

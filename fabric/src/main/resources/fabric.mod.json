@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "gamblemod",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "name": "Minecraft: Gamble",
   "description": "Every step or jump rolls the wheel of fate.",
   "authors": ["arzmods"],
@@ -15,9 +15,9 @@
     ]
   },
   "depends": {
-    "fabricloader": ">=0.19.0",
+    "fabricloader": ">=0.20.0",
     "fabric-api": "*",
-    "minecraft": "*",
+    "minecraft": "~26.4-",
     "java": ">=25"
   }
 }

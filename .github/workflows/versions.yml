@@ -1,0 +1,25 @@
+name: Discover 26.4 versions
+
+on:
+  push:
+    branches: [ 'claude/**' ]
+  workflow_dispatch:
+
+jobs:
+  versions:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Query Fabric and NeoForge
+        run: |
+          echo "@@@ fabric-loader (latest 5)"
+          curl -s https://meta.fabricmc.net/v2/versions/loader | python3 -c "import sys,json;[print(v['version']) for v in json.load(sys.stdin)[:5]]"
+          echo "@@@ minecraft versions containing 26.4"
+          curl -s https://meta.fabricmc.net/v2/versions/game | python3 -c "import sys,json;[print(v['version'],'stable' if v['stable'] else 'snapshot') for v in json.load(sys.stdin) if v['version'].startswith('26.4')]"
+          echo "@@@ fabric-api versions for 26.4"
+          curl -s https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/maven-metadata.xml | grep -oE '<version>[^<]*26\.4[^<]*</version>' | tail -8
+          echo "@@@ fabric-loom (latest 5)"
+          curl -s https://maven.fabricmc.net/net/fabricmc/fabric-loom/fabric-loom.gradle.plugin/maven-metadata.xml | grep -oE '<version>[^<]*</version>' | tail -5
+          echo "@@@ neoforge versions for 26.4"
+          curl -s https://maven.neoforged.net/releases/net/neoforged/neoforge/maven-metadata.xml | grep -oE '<version>26\.4[^<]*</version>' | tail -8
+          echo "@@@ moddevgradle (latest 5)"
+          curl -s https://maven.neoforged.net/releases/net/neoforged/moddev-gradle/net.neoforged.moddev.gradle.plugin/maven-metadata.xml | grep -oE '<version>[^<]*</version>' | tail -5
